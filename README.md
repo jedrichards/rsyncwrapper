@@ -4,6 +4,12 @@ An async wrapper to the rsync command line utility for Node.js. Also available a
 
 ### Release notes
 
+- `4.0.0`
+  - **Security:** Fix OS command injection by spawning `rsync` directly without a shell (`/bin/sh` / `cmd.exe`), separating flags from paths with `--`, validating `port` and `host`, and quoting `privateKey` inside `--rsh`.
+  - Replace shell-based wildcard expansion in `src` with Node's built-in `fs.globSync` (zero runtime dependencies).
+  - Remove `escapeSpaces` (no longer needed without a shell; callers should pass literal paths rather than shell-escaped paths).
+  - Handle child process `error` events cleanly and emit callback on `close`.
+  - Require Node.js `>=22.0.0` and migrate tests to `node:test`.
 - `3.1.0`
   - Replace deprecated Node util functions
   - Add error code to the error object
@@ -58,7 +64,7 @@ The `options` argument is an object literal. See below for possible fields.
 
 ##### `src [String|Array<String>] *required`
 
-Path to src. Can be a single filename, or an array of filenames. Shell wildcard expansion is supported. Examples:
+Path to src. Can be a single filename, or an array of filenames. Local wildcard expansion (via Node's `fs.globSync`) is supported. Examples:
 
 ```
 src: "./dist/"
@@ -144,7 +150,7 @@ For extra information and subtlety relating to rsync options please consult the 
 
 ### Tests
 
-Basic tests are run on [Vows Async BDD](http://vowsjs.org/) via this package's Gruntfile. To test rsyncwrapper clone the repo and ensure that the devDependancies are present. Additionally ensure that Grunt and Vows are installed globally, and then invoke:
+Tests use Node's built-in test runner (`node:test`) with zero external dependencies:
 
     $ npm test
 

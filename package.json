@@ -1,9 +1,13 @@
 {
   "name": "rsyncwrapper",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "description": "An async wrapper to the rsync command line utility for Node.js.",
   "main": "lib/rsyncwrapper",
   "types": "lib/rsyncwrapper.d.ts",
+  "files": [
+    "lib/rsyncwrapper.js",
+    "lib/rsyncwrapper.d.ts"
+  ],
   "repository": {
     "type": "git",
     "url": "git://github.com/jedrichards/rsyncwrapper.git"
@@ -11,14 +15,9 @@
   "homepage": "https://github.com/jedrichards/rsyncwrapper",
   "bugs": "https://github.com/jedrichards/rsyncwrapper/issues",
   "scripts": {
-    "test": "jest --env=node",
-    "release": "np"
+    "test": "node --test"
   },
   "dependencies": {},
-  "devDependencies": {
-    "jest": "23.4.2",
-    "np": "3.0.4"
-  },
   "keywords": [
     "rsync",
     "command line utility wrapper",
@@ -35,6 +34,6 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">=8.1.3"
+    "node": ">=22.0.0"
   }
 }
