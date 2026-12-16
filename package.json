@@ -1,12 +1,26 @@
 {
   "name": "rsyncwrapper",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "An async wrapper to the rsync command line utility for Node.js.",
-  "main": "lib/rsyncwrapper",
+  "main": "lib/rsyncwrapper.js",
   "types": "lib/rsyncwrapper.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/rsyncwrapper.d.mts",
+        "default": "./lib/rsyncwrapper.mjs"
+      },
+      "require": {
+        "types": "./lib/rsyncwrapper.d.ts",
+        "default": "./lib/rsyncwrapper.js"
+      }
+    }
+  },
   "files": [
     "lib/rsyncwrapper.js",
-    "lib/rsyncwrapper.d.ts"
+    "lib/rsyncwrapper.mjs",
+    "lib/rsyncwrapper.d.ts",
+    "lib/rsyncwrapper.d.mts"
   ],
   "repository": {
     "type": "git",
